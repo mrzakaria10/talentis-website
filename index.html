@@ -1,1624 +1,2063 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Talentis Maroc — Coach Yassine El Jazouli</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talentis Maroc — Cabinet de Coaching & Leadership</title>
+  <meta name="description" content="Cabinet de coaching professionnel, leadership, résilience et team building au Maroc. Talentis Maroc accompagne particuliers, dirigeants et organisations vers l'excellence." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+  <style>
+    :root {
+      --color-bg: #f7f6f2;
+      --color-surface: #ffffff;
+      --color-dark: #0f1c2e;
+      --color-primary: #0d5c63;
+      --color-primary-h: #0a4a50;
+      --color-gold: #c9a84c;
+      --color-gold-h: #b8963e;
+      --color-text: #1a1a1a;
+      --color-muted: #5a6475;
+      --color-border: rgba(26,26,26,0.10);
+      --color-white: #ffffff;
 
-  :root {
-    --bg: #faf9f7;
-    --surface: #ffffff;
-    --text: #1a1a1a;
-    --text-soft: #5a5a5a;
-    --text-muted: #888;
-    --teal: #1e6b6b;
-    --teal-hover: #155454;
-    --teal-light: #e8f4f4;
-    --gold: #b8986a;
-    --gold-light: #f5efe4;
-    --border: #e8e4dc;
-    --shadow-sm: 0 2px 12px rgba(0,0,0,0.06);
-    --shadow-md: 0 8px 32px rgba(0,0,0,0.09);
-    --shadow-lg: 0 20px 60px rgba(0,0,0,0.10);
-    --radius: 12px;
-    --radius-lg: 20px;
-    --serif: 'Cormorant Garamond', Georgia, serif;
-    --sans: 'Inter', system-ui, sans-serif;
-    --max: 1140px;
-    --header-h: 72px;
-  }
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
 
-  html { scroll-behavior: smooth; }
+      --text-xs: clamp(0.75rem, 0.7rem + 0.2vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.3vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+      --text-xl: clamp(1.375rem, 1.1rem + 1.1vw, 2rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --text-hero: clamp(3rem, 1.5rem + 5.5vw, 6rem);
 
-  body {
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.7;
-    font-size: 16px;
-    -webkit-font-smoothing: antialiased;
-  }
+      --sp-2: 0.5rem;
+      --sp-4: 1rem;
+      --sp-6: 1.5rem;
+      --sp-8: 2rem;
+      --sp-10: 2.5rem;
+      --sp-12: 3rem;
+      --sp-16: 4rem;
+      --sp-20: 5rem;
+      --sp-24: 6rem;
 
-  img { max-width: 100%; display: block; }
+      --r-sm: 12px;
+      --r-md: 20px;
+      --r-lg: 28px;
+      --r-xl: 40px;
+      --r-full: 9999px;
 
-  a { color: inherit; text-decoration: none; }
+      --shadow-sm: 0 2px 8px rgba(15,28,46,0.06);
+      --shadow-md: 0 8px 24px rgba(15,28,46,0.10);
+      --shadow-lg: 0 20px 48px rgba(15,28,46,0.14);
 
-  .container {
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
-  .section-label {
-    font-family: var(--sans);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 16px;
-    display: block;
-  }
-
-  .section-heading {
-    font-family: var(--serif);
-    font-size: clamp(28px, 4vw, 46px);
-    font-weight: 400;
-    line-height: 1.2;
-    color: var(--text);
-    letter-spacing: -0.01em;
-  }
-
-  .section-heading em {
-    font-style: italic;
-    color: var(--teal);
-  }
-
-  .section-text {
-    font-size: 17px;
-    color: var(--text-soft);
-    line-height: 1.75;
-    max-width: 660px;
-  }
-
-  section { padding: 100px 0; }
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.65s ease, transform 0.65s ease;
-  }
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* ── HEADER ── */
-  #header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    height: var(--header-h);
-    background: rgba(250,249,247,0.92);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.3s, box-shadow 0.3s;
-    display: flex;
-    align-items: center;
-  }
-  #header.scrolled {
-    border-color: var(--border);
-    box-shadow: var(--shadow-sm);
-  }
-  #header .container {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 32px;
-  }
-  .logo {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.1;
-    flex-shrink: 0;
-  }
-  .logo-main {
-    font-family: var(--serif);
-    font-size: 22px;
-    font-weight: 600;
-    color: var(--text);
-    letter-spacing: -0.01em;
-  }
-  .logo-sub {
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--gold);
-  }
-  nav {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    flex: 1;
-    justify-content: center;
-  }
-  nav a {
-    font-size: 14px;
-    font-weight: 400;
-    color: var(--text-soft);
-    padding: 6px 14px;
-    border-radius: 6px;
-    transition: color 0.2s, background 0.2s;
-    white-space: nowrap;
-  }
-  nav a:hover {
-    color: var(--text);
-    background: var(--teal-light);
-  }
-  .header-cta {
-    flex-shrink: 0;
-    background: var(--teal);
-    color: #fff;
-    font-size: 13px;
-    font-weight: 500;
-    padding: 10px 22px;
-    border-radius: 8px;
-    transition: background 0.2s, transform 0.15s;
-    white-space: nowrap;
-  }
-  .header-cta:hover {
-    background: var(--teal-hover);
-    transform: translateY(-1px);
-    color: #fff;
-  }
-  .burger {
-    display: none;
-    flex-direction: column;
-    gap: 5px;
-    cursor: pointer;
-    padding: 6px;
-    border: none;
-    background: none;
-  }
-  .burger span {
-    display: block;
-    width: 22px;
-    height: 2px;
-    background: var(--text);
-    border-radius: 2px;
-    transition: transform 0.3s, opacity 0.3s;
-  }
-  .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .burger.open span:nth-child(2) { opacity: 0; }
-  .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-  .mobile-menu {
-    display: none;
-    position: fixed;
-    top: var(--header-h);
-    left: 0; right: 0;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 20px 24px 28px;
-    z-index: 99;
-    box-shadow: var(--shadow-md);
-    flex-direction: column;
-    gap: 4px;
-  }
-  .mobile-menu.open { display: flex; }
-  .mobile-menu a {
-    font-size: 15px;
-    font-weight: 400;
-    color: var(--text-soft);
-    padding: 11px 14px;
-    border-radius: 8px;
-    transition: background 0.2s, color 0.2s;
-  }
-  .mobile-menu a:hover {
-    background: var(--teal-light);
-    color: var(--teal);
-  }
-  .mobile-menu .mobile-cta {
-    margin-top: 12px;
-    background: var(--teal);
-    color: #fff;
-    text-align: center;
-    padding: 13px 22px;
-    border-radius: 10px;
-    font-weight: 500;
-  }
-  .mobile-menu .mobile-cta:hover {
-    background: var(--teal-hover);
-    color: #fff;
-  }
-
-  /* ── HERO ── */
-  #accueil {
-    padding: 0;
-    min-height: calc(100vh - var(--header-h));
-    display: flex;
-    align-items: center;
-    background: var(--bg);
-    overflow: hidden;
-    position: relative;
-  }
-  .hero-bg-shape {
-    position: absolute;
-    right: -120px;
-    top: -80px;
-    width: 640px;
-    height: 640px;
-    background: radial-gradient(circle, var(--teal-light) 0%, transparent 70%);
-    border-radius: 50%;
-    pointer-events: none;
-    opacity: 0.55;
-  }
-  .hero-bg-shape-2 {
-    position: absolute;
-    left: -80px;
-    bottom: -100px;
-    width: 440px;
-    height: 440px;
-    background: radial-gradient(circle, var(--gold-light) 0%, transparent 70%);
-    border-radius: 50%;
-    pointer-events: none;
-    opacity: 0.45;
-  }
-  .hero-inner {
-    display: grid;
-    grid-template-columns: 1fr 420px;
-    gap: 64px;
-    align-items: center;
-    padding: 80px 0;
-    position: relative;
-    z-index: 1;
-    width: 100%;
-  }
-  .hero-tag {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 28px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .hero-tag::before {
-    content: '';
-    display: block;
-    width: 28px;
-    height: 1.5px;
-    background: var(--gold);
-    flex-shrink: 0;
-  }
-  .hero-headline {
-    font-family: var(--serif);
-    font-size: clamp(38px, 5.5vw, 68px);
-    font-weight: 400;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    margin-bottom: 24px;
-  }
-  .hero-headline em {
-    font-style: italic;
-    color: var(--teal);
-  }
-  .hero-sub {
-    font-size: 17px;
-    color: var(--text-soft);
-    line-height: 1.75;
-    max-width: 540px;
-    margin-bottom: 40px;
-  }
-  .hero-ctas {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-bottom: 36px;
-  }
-  .btn-primary {
-    background: var(--teal);
-    color: #fff;
-    font-size: 15px;
-    font-weight: 500;
-    padding: 14px 30px;
-    border-radius: 10px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
-    box-shadow: 0 4px 16px rgba(30,107,107,0.22);
-    white-space: nowrap;
-  }
-  .btn-primary:hover {
-    background: var(--teal-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(30,107,107,0.30);
-    color: #fff;
-  }
-  .btn-secondary {
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--teal);
-    padding: 14px 24px;
-    border-radius: 10px;
-    border: 1.5px solid var(--teal);
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: background 0.2s, transform 0.15s;
-    white-space: nowrap;
-  }
-  .btn-secondary:hover {
-    background: var(--teal-light);
-    transform: translateY(-2px);
-    color: var(--teal);
-  }
-  .hero-trust {
-    font-size: 12.5px;
-    color: var(--text-muted);
-    letter-spacing: 0.01em;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .hero-trust::before {
-    content: '';
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    background: var(--gold);
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-  .hero-visual {
-    position: relative;
-  }
-  .hero-portrait {
-    width: 100%;
-    aspect-ratio: 3/4;
-    border-radius: var(--radius-lg);
-    background: linear-gradient(145deg, #e8f0ef 0%, #d4e4e4 40%, #c8dada 100%);
-    overflow: hidden;
-    position: relative;
-    box-shadow: var(--shadow-lg);
-  }
-  .hero-portrait::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, transparent 55%, rgba(30,107,107,0.08));
-    border-radius: inherit;
-  }
-  .portrait-initial {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-  }
-  .portrait-monogram {
-    font-family: var(--serif);
-    font-size: 80px;
-    font-weight: 300;
-    color: var(--teal);
-    opacity: 0.35;
-    line-height: 1;
-  }
-  .portrait-name {
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--teal);
-    opacity: 0.5;
-    font-weight: 500;
-  }
-  .hero-badge {
-    position: absolute;
-    bottom: 24px;
-    left: -24px;
-    background: var(--surface);
-    border-radius: var(--radius);
-    padding: 14px 20px;
-    box-shadow: var(--shadow-md);
-    border: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .badge-icon {
-    width: 38px;
-    height: 38px;
-    background: var(--teal-light);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .badge-icon svg { width: 18px; height: 18px; }
-  .badge-text { font-size: 13px; font-weight: 500; color: var(--text); line-height: 1.3; }
-  .badge-text span { display: block; font-size: 11px; font-weight: 400; color: var(--text-muted); }
-
-  /* ── CREDIBILITY STRIP ── */
-  #credibility {
-    padding: 26px 0;
-    background: var(--teal);
-    overflow: hidden;
-  }
-  .strip-inner {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0;
-  }
-  .strip-item {
-    font-size: 12.5px;
-    font-weight: 500;
-    color: rgba(255,255,255,0.88);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 6px 28px;
-    white-space: nowrap;
-    position: relative;
-  }
-  .strip-item + .strip-item::before {
-    content: '·';
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    color: rgba(255,255,255,0.35);
-    font-size: 18px;
-  }
-
-  /* ── ABOUT ── */
-  #apropos {
-    background: var(--surface);
-  }
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 72px;
-    align-items: center;
-  }
-  .about-media {
-    position: relative;
-  }
-  .about-image {
-    width: 100%;
-    aspect-ratio: 4/5;
-    border-radius: var(--radius-lg);
-    background: linear-gradient(160deg, #eef4f4 0%, #dceaea 50%, #cde0e0 100%);
-    position: relative;
-    overflow: hidden;
-    box-shadow: var(--shadow-md);
-  }
-  .about-image-inner {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .about-monogram {
-    font-family: var(--serif);
-    font-size: 110px;
-    font-weight: 300;
-    color: var(--teal);
-    opacity: 0.2;
-    user-select: none;
-  }
-  .about-accent-bar {
-    position: absolute;
-    top: 32px;
-    right: -16px;
-    width: 6px;
-    height: 80px;
-    background: var(--gold);
-    border-radius: 3px;
-  }
-  .about-stat-card {
-    position: absolute;
-    bottom: 28px;
-    right: -28px;
-    background: var(--surface);
-    border-radius: var(--radius);
-    padding: 16px 22px;
-    box-shadow: var(--shadow-md);
-    border: 1px solid var(--border);
-    text-align: center;
-    min-width: 120px;
-  }
-  .stat-num {
-    font-family: var(--serif);
-    font-size: 36px;
-    font-weight: 400;
-    color: var(--teal);
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-  .stat-label {
-    font-size: 11px;
-    color: var(--text-muted);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-  .about-content { }
-  .about-text {
-    font-size: 17px;
-    color: var(--text-soft);
-    line-height: 1.8;
-    margin-bottom: 36px;
-  }
-  .about-highlights {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .highlight-item {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-size: 15px;
-    color: var(--text);
-    font-weight: 400;
-  }
-  .highlight-dot {
-    width: 8px;
-    height: 8px;
-    background: var(--gold);
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  /* ── SERVICES ── */
-  #accompagnements {
-    background: var(--bg);
-  }
-  .services-header {
-    text-align: center;
-    max-width: 640px;
-    margin: 0 auto 60px;
-  }
-  .services-header .section-text {
-    margin: 20px auto 0;
-    text-align: center;
-  }
-  .cards-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin-bottom: 48px;
-  }
-  .card {
-    background: var(--surface);
-    border-radius: var(--radius-lg);
-    padding: 36px 30px 32px;
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
-    position: relative;
-    overflow: hidden;
-  }
-  .card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--teal), var(--gold));
-    opacity: 0;
-    transition: opacity 0.25s;
-  }
-  .card:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow-lg);
-    border-color: transparent;
-  }
-  .card:hover::before { opacity: 1; }
-  .card-icon {
-    width: 48px;
-    height: 48px;
-    background: var(--teal-light);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 22px;
-  }
-  .card-icon svg { width: 22px; height: 22px; }
-  .card-title {
-    font-family: var(--serif);
-    font-size: 22px;
-    font-weight: 500;
-    color: var(--text);
-    margin-bottom: 14px;
-    line-height: 1.25;
-  }
-  .card-text {
-    font-size: 15px;
-    color: var(--text-soft);
-    line-height: 1.75;
-  }
-  .services-cta {
-    text-align: center;
-  }
-
-  /* ── ENTERPRISES ── */
-  #entreprises {
-    background: var(--surface);
-  }
-  .enterprises-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 72px;
-    align-items: center;
-  }
-  .enterprises-content .section-text {
-    margin: 20px 0 32px;
-  }
-  .enterprise-bullets {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-bottom: 40px;
-  }
-  .bullet-item {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-size: 15px;
-    color: var(--text);
-  }
-  .bullet-check {
-    width: 22px;
-    height: 22px;
-    background: var(--teal-light);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .bullet-check svg { width: 12px; height: 12px; }
-  .enterprises-visual {
-    position: relative;
-  }
-  .enterprises-image {
-    width: 100%;
-    aspect-ratio: 1;
-    border-radius: var(--radius-lg);
-    background: linear-gradient(145deg, #eaf3f3 0%, #d8ecec 60%, #c5e0e0 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: var(--shadow-md);
-    position: relative;
-    overflow: hidden;
-  }
-  .enterprises-icon-bg {
-    font-family: var(--serif);
-    font-size: 120px;
-    font-weight: 300;
-    color: var(--teal);
-    opacity: 0.15;
-    user-select: none;
-  }
-  .ent-floating-card {
-    position: absolute;
-    top: 28px;
-    left: -28px;
-    background: var(--surface);
-    border-radius: var(--radius);
-    padding: 14px 18px;
-    box-shadow: var(--shadow-md);
-    border: 1px solid var(--border);
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text);
-    white-space: nowrap;
-  }
-  .ent-floating-card span {
-    display: block;
-    font-size: 11px;
-    color: var(--text-muted);
-    font-weight: 400;
-    margin-top: 2px;
-  }
-
-  /* ── TESTIMONIALS ── */
-  #temoignages {
-    background: var(--bg);
-  }
-  .testimonials-header {
-    text-align: center;
-    max-width: 680px;
-    margin: 0 auto 56px;
-  }
-  .testimonials-header .section-text {
-    margin: 20px auto 0;
-    text-align: center;
-  }
-  .testimonials-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-  .testimonial-card {
-    background: var(--surface);
-    border-radius: var(--radius-lg);
-    padding: 34px 28px;
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.25s, box-shadow 0.25s;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-  .testimonial-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-md);
-  }
-  .quote-mark {
-    font-family: var(--serif);
-    font-size: 56px;
-    color: var(--gold);
-    line-height: 0.6;
-    opacity: 0.6;
-    user-select: none;
-  }
-  .testimonial-text {
-    font-family: var(--serif);
-    font-size: 18px;
-    font-style: italic;
-    color: var(--text);
-    line-height: 1.6;
-    flex: 1;
-    font-weight: 400;
-  }
-  .testimonial-author {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
-  }
-  .author-avatar {
-    width: 38px;
-    height: 38px;
-    background: var(--teal-light);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    font-family: var(--serif);
-    font-size: 16px;
-    color: var(--teal);
-    font-weight: 500;
-  }
-  .author-info { font-size: 13px; }
-  .author-name { font-weight: 500; color: var(--text); }
-  .author-role { color: var(--text-muted); font-size: 12px; }
-  .stars {
-    display: flex;
-    gap: 2px;
-    margin-bottom: 2px;
-  }
-  .star {
-    width: 12px;
-    height: 12px;
-    background: var(--gold);
-    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-  }
-
-  /* ── METHOD ── */
-  #methode {
-    background: var(--teal);
-    position: relative;
-    overflow: hidden;
-  }
-  #methode::before {
-    content: '';
-    position: absolute;
-    top: -200px; right: -200px;
-    width: 500px; height: 500px;
-    background: rgba(255,255,255,0.04);
-    border-radius: 50%;
-  }
-  #methode::after {
-    content: '';
-    position: absolute;
-    bottom: -150px; left: -150px;
-    width: 400px; height: 400px;
-    background: rgba(255,255,255,0.03);
-    border-radius: 50%;
-  }
-  .method-inner {
-    position: relative;
-    z-index: 1;
-  }
-  .method-header {
-    text-align: center;
-    max-width: 560px;
-    margin: 0 auto 64px;
-  }
-  .method-header .section-label { color: rgba(255,255,255,0.55); }
-  .method-header .section-heading { color: #fff; }
-  .steps-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 2px;
-    background: rgba(255,255,255,0.08);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-  }
-  .step {
-    background: rgba(255,255,255,0.04);
-    padding: 40px 28px;
-    transition: background 0.25s;
-    position: relative;
-  }
-  .step:hover { background: rgba(255,255,255,0.10); }
-  .step-number {
-    font-family: var(--serif);
-    font-size: 52px;
-    font-weight: 300;
-    color: rgba(255,255,255,0.15);
-    line-height: 1;
-    margin-bottom: 20px;
-  }
-  .step-title {
-    font-family: var(--serif);
-    font-size: 22px;
-    font-weight: 500;
-    color: #fff;
-    margin-bottom: 12px;
-    line-height: 1.25;
-  }
-  .step-title em {
-    font-style: italic;
-    color: var(--gold);
-  }
-  .step-text {
-    font-size: 14.5px;
-    color: rgba(255,255,255,0.72);
-    line-height: 1.7;
-  }
-
-  /* ── FAQ ── */
-  #faq {
-    background: var(--surface);
-  }
-  .faq-inner {
-    max-width: 740px;
-    margin: 0 auto;
-  }
-  .faq-header {
-    text-align: center;
-    margin-bottom: 52px;
-  }
-  .faq-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .faq-item {
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    background: var(--bg);
-    transition: border-color 0.2s, box-shadow 0.2s;
-  }
-  .faq-item.open {
-    border-color: var(--teal);
-    box-shadow: 0 0 0 1px var(--teal-light);
-  }
-  .faq-question {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 22px 24px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    text-align: left;
-    font-family: var(--sans);
-    font-size: 16px;
-    font-weight: 500;
-    color: var(--text);
-    transition: color 0.2s;
-  }
-  .faq-question:hover { color: var(--teal); }
-  .faq-item.open .faq-question { color: var(--teal); }
-  .faq-icon {
-    width: 28px;
-    height: 28px;
-    background: var(--teal-light);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: transform 0.3s, background 0.2s;
-  }
-  .faq-icon svg { width: 14px; height: 14px; }
-  .faq-item.open .faq-icon {
-    transform: rotate(45deg);
-    background: var(--teal);
-  }
-  .faq-item.open .faq-icon svg path { stroke: #fff; }
-  .faq-answer {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1);
-  }
-  .faq-answer-inner {
-    padding: 0 24px 22px;
-    font-size: 15.5px;
-    color: var(--text-soft);
-    line-height: 1.75;
-  }
-
-  /* ── FINAL CTA ── */
-  #contact {
-    background: var(--bg);
-    text-align: center;
-  }
-  .cta-box {
-    background: var(--surface);
-    border-radius: 24px;
-    padding: 72px 60px;
-    box-shadow: var(--shadow-md);
-    border: 1px solid var(--border);
-    max-width: 820px;
-    margin: 0 auto;
-    position: relative;
-    overflow: hidden;
-  }
-  .cta-box::before {
-    content: '';
-    position: absolute;
-    top: -1px; left: 60px; right: 60px;
-    height: 3px;
-    background: linear-gradient(90deg, var(--teal), var(--gold), var(--teal));
-    border-radius: 0 0 3px 3px;
-  }
-  .cta-box .section-label { justify-content: center; display: flex; }
-  .cta-box .section-heading {
-    margin: 0 auto 20px;
-    font-size: clamp(28px, 4vw, 44px);
-  }
-  .cta-box .section-text {
-    margin: 0 auto 40px;
-    text-align: center;
-  }
-  .cta-buttons {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  /* ── FOOTER ── */
-  footer {
-    background: var(--text);
-    color: rgba(255,255,255,0.7);
-    padding: 48px 0 32px;
-  }
-  .footer-inner {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 32px;
-    flex-wrap: wrap;
-    margin-bottom: 36px;
-  }
-  .footer-brand .logo-main { color: rgba(255,255,255,0.92); }
-  .footer-brand .logo-sub { color: var(--gold); }
-  .footer-tagline {
-    font-size: 13.5px;
-    color: rgba(255,255,255,0.45);
-    margin-top: 10px;
-    max-width: 220px;
-    line-height: 1.6;
-  }
-  .footer-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .footer-nav-label {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.35);
-    margin-bottom: 6px;
-  }
-  .footer-nav a {
-    font-size: 14px;
-    color: rgba(255,255,255,0.65);
-    transition: color 0.2s;
-  }
-  .footer-nav a:hover { color: #fff; }
-  .footer-contact {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .footer-contact-label {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.35);
-    margin-bottom: 6px;
-  }
-  .footer-contact a {
-    font-size: 14px;
-    color: rgba(255,255,255,0.65);
-    transition: color 0.2s;
-  }
-  .footer-contact a:hover { color: #fff; }
-  .footer-bottom {
-    border-top: 1px solid rgba(255,255,255,0.08);
-    padding-top: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .footer-copy {
-    font-size: 13px;
-    color: rgba(255,255,255,0.35);
-  }
-  .footer-credit {
-    font-size: 13px;
-    color: rgba(255,255,255,0.25);
-  }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 960px) {
-    section { padding: 80px 0; }
-    nav, .header-cta { display: none; }
-    .burger { display: flex; }
-    .hero-inner {
-      grid-template-columns: 1fr;
-      gap: 48px;
-      padding: 60px 0;
+      --max: 1180px;
+      --header-h: 82px;
     }
-    .hero-visual { order: -1; max-width: 340px; margin: 0 auto; }
-    .hero-badge { left: -8px; bottom: 16px; }
-    .about-grid { grid-template-columns: 1fr; gap: 48px; }
-    .about-media { max-width: 360px; }
-    .about-stat-card { right: 0; bottom: 16px; }
-    .cards-grid { grid-template-columns: 1fr; max-width: 440px; margin-left: auto; margin-right: auto; }
-    .cards-grid { margin-bottom: 40px; }
-    .enterprises-grid { grid-template-columns: 1fr; gap: 48px; }
-    .enterprises-visual { max-width: 360px; }
-    .testimonials-grid { grid-template-columns: 1fr; max-width: 440px; margin-left: auto; margin-right: auto; }
-    .steps-grid { grid-template-columns: repeat(2, 1fr); }
-    .cta-box { padding: 48px 32px; }
-    .footer-inner { gap: 36px; }
-  }
 
-  @media (max-width: 600px) {
-    section { padding: 64px 0; }
-    .hero-inner { padding: 48px 0; }
-    .steps-grid { grid-template-columns: 1fr; }
-    .hero-ctas { flex-direction: column; align-items: flex-start; }
-    .cta-buttons { flex-direction: column; align-items: center; }
-    .strip-inner { gap: 0; }
-    .strip-item { font-size: 11px; padding: 4px 14px; }
-    .cta-box { padding: 40px 20px; }
-    .footer-inner { flex-direction: column; }
-  }
-</style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--color-text);
+      background: var(--color-bg);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+
+    .container {
+      width: min(var(--max), calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0.75rem;
+      z-index: 9999;
+      background: var(--color-primary);
+      color: var(--color-white);
+      padding: 0.85rem 1rem;
+      border-radius: var(--r-sm);
+      font-weight: 600;
+    }
+    .skip-link:focus { left: 1rem; }
+
+    .section {
+      position: relative;
+      padding: clamp(4.5rem, 8vw, 7rem) 0;
+      isolation: isolate;
+    }
+    .section--dark { background: var(--color-dark); color: var(--color-white); }
+    .section--dark .section-title,
+    .section--dark .section-intro,
+    .section--dark .eyebrow,
+    .section--dark p,
+    .section--dark li { color: rgba(255,255,255,.88); }
+    .section--dark .section-title { color: var(--color-white); }
+
+    .angled-bottom::after,
+    .angled-top::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2.25rem;
+      background: inherit;
+      z-index: -1;
+    }
+    .angled-bottom::after {
+      bottom: -1.1rem;
+      clip-path: polygon(0 0, 100% 100%, 100% 0, 0 100%);
+    }
+    .angled-top::before {
+      top: -1.1rem;
+      clip-path: polygon(0 100%, 100% 0, 100% 100%, 0 0);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: var(--text-xs);
+      color: var(--color-gold);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 2.5rem;
+      height: 1px;
+      background: currentColor;
+      opacity: .7;
+    }
+
+    .section-title {
+      position: relative;
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 1.4rem + 2.8vw, 4rem);
+      line-height: 1.06;
+      letter-spacing: -.02em;
+      margin: 0 0 1rem;
+      color: var(--color-text);
+      max-width: 18ch;
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 0;
+      height: 3px;
+      background: var(--color-gold);
+      margin-top: .85rem;
+      border-radius: var(--r-full);
+      transition: width .8s ease;
+    }
+    .reveal.show .section-title::after { width: min(180px, 40%); }
+
+    .section-intro {
+      font-size: var(--text-lg);
+      color: var(--color-muted);
+      max-width: 760px;
+      margin: 0;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--header-h);
+      background: rgba(247,246,242,.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: height .25s ease, background .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    header.scrolled {
+      height: 72px;
+      background: rgba(247,246,242,.92);
+      border-bottom-color: var(--color-border);
+      box-shadow: 0 8px 24px rgba(15,28,46,.06);
+      backdrop-filter: blur(16px);
+    }
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .85rem;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 3rem;
+      height: 3rem;
+      flex: 0 0 auto;
+      color: var(--color-primary);
+    }
+    .brand-text {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: .1rem;
+    }
+    .brand-text strong {
+      font-size: clamp(1rem, .9rem + .4vw, 1.2rem);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      line-height: 1.1;
+    }
+    .brand-text span {
+      font-size: var(--text-xs);
+      color: var(--color-muted);
+      white-space: nowrap;
+    }
+
+    .nav-toggle {
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--color-border);
+      border-radius: 14px;
+      background: var(--color-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-toggle:focus-visible,
+    .btn:focus-visible,
+    .chip:focus-visible,
+    .icon-btn:focus-visible,
+    .form-input:focus-visible,
+    .form-select:focus-visible,
+    .form-textarea:focus-visible {
+      outline: 3px solid rgba(201,168,76,.45);
+      outline-offset: 2px;
+    }
+    .nav-toggle .bar {
+      width: 18px;
+      height: 2px;
+      background: var(--color-primary);
+      border-radius: var(--r-full);
+      position: absolute;
+      transition: transform .25s ease, opacity .25s ease;
+    }
+    .nav-toggle {
+      position: relative;
+    }
+    .nav-toggle .bar:nth-child(1) { transform: translateY(-6px); }
+    .nav-toggle .bar:nth-child(3) { transform: translateY(6px); }
+    .nav-open .nav-toggle .bar:nth-child(1) { transform: rotate(45deg); }
+    .nav-open .nav-toggle .bar:nth-child(2) { opacity: 0; }
+    .nav-open .nav-toggle .bar:nth-child(3) { transform: rotate(-45deg); }
+
+    .nav-panel {
+      position: absolute;
+      inset: var(--header-h) 0 auto 0;
+      background: rgba(247,246,242,.98);
+      border-bottom: 1px solid var(--color-border);
+      box-shadow: var(--shadow-lg);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease;
+    }
+    header.scrolled + .nav-panel,
+    .nav-panel.open { max-height: 24rem; }
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 1rem 0 1.25rem;
+      display: grid;
+      gap: .35rem;
+    }
+    .nav-list a {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      padding: .2rem 0;
+      color: var(--color-text);
+      font-weight: 600;
+      position: relative;
+    }
+    .nav-list a::after,
+    .nav-desktop a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: .1rem;
+      width: 0;
+      height: 2px;
+      border-radius: var(--r-full);
+      background: var(--color-gold);
+      transition: width .25s ease;
+    }
+    .nav-list a:hover::after,
+    .nav-list a.active::after,
+    .nav-desktop a:hover::after,
+    .nav-desktop a.active::after { width: 100%; }
+
+    .nav-desktop { display: none; }
+    .header-cta {
+      display: none;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 1.2rem;
+      border-radius: var(--r-full);
+      background: var(--color-primary);
+      color: var(--color-white);
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+    .header-cta:hover { background: var(--color-primary-h); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(1200px 420px at 100% 0%, rgba(13,92,99,.12), transparent 60%),
+        radial-gradient(1000px 500px at 0% 100%, rgba(201,168,76,.14), transparent 62%),
+        linear-gradient(180deg, #fbfaf7, #f7f6f2 58%, #f3f1eb);
+      overflow: hidden;
+    }
+    .hero-watermark {
+      position: absolute;
+      inset: auto -4% 10% auto;
+      font-family: var(--font-display);
+      font-size: clamp(8rem, 18vw, 18rem);
+      line-height: 1;
+      letter-spacing: .08em;
+      color: rgba(26,26,26,.04);
+      pointer-events: none;
+      user-select: none;
+      transform: translateY(8%);
+      white-space: nowrap;
+    }
+    .hero-grid {
+      display: grid;
+      gap: 2rem;
+      align-items: center;
+      padding: clamp(2.5rem, 5vw, 5rem) 0 clamp(3rem, 6vw, 6rem);
+    }
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+    }
+    .hero-copy h1 {
+      font-family: var(--font-display);
+      font-size: var(--text-hero);
+      line-height: .95;
+      letter-spacing: -.03em;
+      margin: 0 0 1rem;
+      color: var(--color-dark);
+      max-width: 11ch;
+    }
+    .hero-copy p {
+      font-size: var(--text-lg);
+      color: var(--color-muted);
+      max-width: 42rem;
+      margin: 0;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem;
+      margin: 1.6rem 0 1.15rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      min-height: 48px;
+      padding: .85rem 1.2rem;
+      border-radius: var(--r-full);
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--color-primary); color: var(--color-white); box-shadow: var(--shadow-sm); }
+    .btn-primary:hover { background: var(--color-primary-h); box-shadow: var(--shadow-md); }
+    .btn-ghost { background: transparent; border-color: var(--color-border); color: var(--color-dark); }
+    .btn-ghost:hover { border-color: var(--color-primary); color: var(--color-primary); }
+    .btn-gold { background: var(--color-gold); color: var(--color-dark); }
+    .btn-gold:hover { background: var(--color-gold-h); }
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem 1rem;
+      align-items: center;
+      font-size: var(--text-sm);
+      color: var(--color-muted);
+      margin-top: 1rem;
+    }
+    .hero-trust span {
+      position: relative;
+      padding-right: 1rem;
+    }
+    .hero-trust span:not(:last-child)::after {
+      content: '·';
+      position: absolute;
+      right: .1rem;
+      color: var(--color-gold);
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 22rem;
+      border-radius: var(--r-xl);
+      background:
+        linear-gradient(145deg, rgba(13,92,99,.98), rgba(15,28,46,.98)),
+        radial-gradient(circle at 25% 25%, rgba(201,168,76,.45), transparent 26%);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      isolation: isolate;
+    }
+    .hero-visual::before {
+      content: '';
+      position: absolute;
+      inset: 12% auto auto 10%;
+      width: 70%;
+      height: 6px;
+      background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+      opacity: .9;
+      border-radius: var(--r-full);
+      transform: skewX(-18deg);
+    }
+    .hero-visual::after {
+      content: '';
+      position: absolute;
+      inset: 20% 12% 18% 18%;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 2rem 4rem 2rem 4rem;
+      transform: rotate(-8deg);
+    }
+    .hero-shape {
+      position: absolute;
+      inset: auto 12% 13% auto;
+      width: 55%;
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(145deg, rgba(201,168,76,.96), rgba(201,168,76,.35));
+      clip-path: polygon(18% 0, 100% 15%, 82% 100%, 0 84%);
+      filter: drop-shadow(0 20px 40px rgba(0,0,0,.18));
+    }
+    .hero-shape-2 {
+      position: absolute;
+      inset: 18% auto auto 6%;
+      width: 40%;
+      aspect-ratio: 1 / 1.1;
+      border: 2px solid rgba(255,255,255,.16);
+      clip-path: polygon(0 0, 100% 10%, 84% 100%, 10% 90%);
+    }
+
+    /* Stats */
+    .stats-band {
+      background: var(--color-dark);
+      color: var(--color-white);
+      padding: clamp(3rem, 6vw, 4.5rem) 0;
+      clip-path: polygon(0 3.5vw, 100% 0, 100% 100%, 0 calc(100% - 3.5vw));
+    }
+    .stats-grid {
+      display: grid;
+      gap: 1rem;
+    }
+    .stat-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--r-lg);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+    .stat-number {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 3vw, 4.3rem);
+      line-height: .9;
+      color: var(--color-gold);
+      font-weight: 700;
+      letter-spacing: -.03em;
+      margin-bottom: .55rem;
+    }
+    .stat-label {
+      color: rgba(255,255,255,.82);
+      font-size: var(--text-sm);
+      font-weight: 500;
+    }
+
+    /* About */
+    .about-grid,
+    .services-grid,
+    .enterprise-grid,
+    .contact-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+    .quote-card,
+    .feature-card,
+    .service-card,
+    .sector-chip,
+    .trust-chip,
+    .testimonial-card,
+    .team-card,
+    .blog-card,
+    .faq-item,
+    .contact-card,
+    .info-card {
+      border: 1px solid var(--color-border);
+      border-radius: var(--r-lg);
+      background: var(--color-surface);
+      box-shadow: var(--shadow-sm);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .quote-card:hover,
+    .feature-card:hover,
+    .service-card:hover,
+    .testimonial-card:hover,
+    .team-card:hover,
+    .blog-card:hover,
+    .contact-card:hover,
+    .info-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+
+    .about-media {
+      background: linear-gradient(145deg, rgba(201,168,76,.11), rgba(201,168,76,.03));
+      border: 1px solid rgba(201,168,76,.45);
+      border-radius: var(--r-xl);
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-media::before {
+      content: '';
+      position: absolute;
+      inset: 1rem;
+      border: 2px solid rgba(201,168,76,.22);
+      border-radius: 2rem;
+      pointer-events: none;
+    }
+    .about-media .quote-mark {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 10vw, 7rem);
+      color: var(--color-gold);
+      line-height: 1;
+      opacity: .7;
+    }
+    .about-media h3 {
+      margin: .4rem 0 .25rem;
+      color: var(--color-dark);
+      font-size: var(--text-xl);
+      line-height: 1.1;
+      font-family: var(--font-display);
+    }
+    .about-media p {
+      margin: 0;
+      color: var(--color-muted);
+    }
+
+    .feature-grid {
+      display: grid;
+      gap: 1rem;
+    }
+    .feature-card {
+      padding: 1.25rem;
+    }
+    .feature-card h3 {
+      margin: 0 0 .4rem;
+      color: var(--color-dark);
+      font-size: var(--text-lg);
+      font-family: var(--font-display);
+    }
+    .feature-card p {
+      margin: 0;
+      color: var(--color-muted);
+    }
+
+    /* Services */
+    .service-card {
+      padding: 1.3rem;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #fff, #fff);
+    }
+    .service-card.featured {
+      background: linear-gradient(145deg, var(--color-dark), #17253b);
+      color: var(--color-white);
+      border-color: transparent;
+    }
+    .service-card.featured p,
+    .service-card.featured h3,
+    .service-card.featured a { color: var(--color-white); }
+    .service-card .icon-wrap,
+    .info-card .icon-wrap,
+    .contact-card .icon-wrap {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(13,92,99,.08);
+      color: var(--color-primary);
+      margin-bottom: 1rem;
+      flex: 0 0 auto;
+    }
+    .service-card.featured .icon-wrap { background: rgba(201,168,76,.12); color: var(--color-gold); }
+    .service-card h3 {
+      margin: 0 0 .7rem;
+      font-size: var(--text-xl);
+      font-family: var(--font-display);
+      color: var(--color-dark);
+    }
+    .service-card p { margin: 0 0 1rem; color: var(--color-muted); }
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+    .featured .card-link { color: var(--color-gold); }
+
+    /* Trust / sectors */
+    .trust-note {
+      margin: .5rem 0 1.25rem;
+      font-size: var(--text-lg);
+      color: var(--color-muted);
+      max-width: 52rem;
+    }
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: .75rem;
+    }
+    .sector-chip,
+    .trust-chip {
+      padding: .95rem 1rem;
+      border-radius: var(--r-full);
+      text-align: center;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      font-weight: 600;
+    }
+    .sector-chip {
+      background: rgba(255,255,255,.86);
+      color: var(--color-dark);
+      border-color: var(--color-border);
+    }
+    .sector-chip:hover { border-color: var(--color-gold); }
+
+    /* Enterprise section */
+    .enterprise-grid {
+      align-items: start;
+    }
+    .enterprise-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: .8rem;
+    }
+    .enterprise-bullets li {
+      display: flex;
+      gap: .75rem;
+      align-items: flex-start;
+      color: rgba(255,255,255,.90);
+    }
+    .enterprise-bullets .check {
+      width: 1.4rem;
+      height: 1.4rem;
+      border-radius: 50%;
+      background: rgba(201,168,76,.15);
+      color: var(--color-gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      margin-top: .15rem;
+    }
+    .sectors-strip {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .65rem;
+    }
+    .sectors-strip .sector-chip { background: rgba(255,255,255,.96); }
+
+    /* Method */
+    .method-wrap {
+      display: grid;
+      gap: 1.25rem;
+      position: relative;
+    }
+    .method-wrap::before {
+      content: '';
+      position: absolute;
+      left: .8rem;
+      top: 6rem;
+      bottom: 2rem;
+      width: 2px;
+      background: linear-gradient(180deg, var(--color-gold), rgba(201,168,76,.15));
+      display: none;
+    }
+    .method-step {
+      position: relative;
+      padding-left: 0;
+    }
+    .method-step .step-index {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      color: var(--color-gold);
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-size: var(--text-xs);
+      margin-bottom: .7rem;
+    }
+    .method-step h3 {
+      margin: 0 0 .45rem;
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      color: var(--color-dark);
+    }
+    .method-step p { margin: 0; color: var(--color-muted); }
+
+    /* Testimonials */
+    .testimonial-card {
+      padding: 1.4rem;
+      border-left: 4px solid var(--color-gold);
+    }
+    .testimonial-card p { margin: 0 0 1rem; color: var(--color-text); font-size: var(--text-base); }
+    .testimonial-meta { color: var(--color-muted); font-size: var(--text-sm); }
+    .testimonial-meta strong { color: var(--color-dark); }
+
+    /* Team */
+    .team-card {
+      max-width: 42rem;
+      margin-inline: auto;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .team-avatar {
+      width: 6.5rem;
+      height: 6.5rem;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--color-dark), var(--color-primary));
+      display: grid;
+      place-items: center;
+      color: var(--color-gold);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 2rem;
+      box-shadow: inset 0 0 0 2px rgba(201,168,76,.35);
+    }
+    .team-card h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 1.2rem + 1.5vw, 2.5rem);
+      color: var(--color-dark);
+    }
+    .team-role {
+      margin: .45rem 0 1rem;
+      color: var(--color-primary);
+      font-weight: 700;
+    }
+    .team-card p { margin: 0 0 1rem; color: var(--color-muted); }
+
+    /* Blog */
+    .blog-card {
+      padding: 1.25rem;
+    }
+    .blog-card h3 {
+      margin: 0 0 .5rem;
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      color: var(--color-dark);
+    }
+    .blog-card p { margin: 0 0 .9rem; color: var(--color-muted); }
+
+    /* FAQ */
+    .faq-wrap { display: grid; gap: .85rem; margin-top: 1.4rem; }
+    .faq-item { overflow: hidden; }
+    .faq-question {
+      width: 100%;
+      min-height: 48px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--r-md);
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--color-dark);
+      box-shadow: var(--shadow-sm);
+    }
+    .faq-question svg { transition: transform .25s ease; }
+    .faq-item.open .faq-question svg { transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-top: 0;
+      border-radius: 0 0 var(--r-md) var(--r-md);
+      margin-top: -1px;
+    }
+    .faq-answer > div { padding: 0 1.1rem 1rem; color: var(--color-muted); }
+
+    /* Contact */
+    .contact-grid { align-items: start; }
+    .contact-form,
+    .contact-info {
+      display: grid;
+      gap: 1rem;
+    }
+    .form-card {
+      padding: 1.3rem;
+    }
+    .form-grid {
+      display: grid;
+      gap: .9rem;
+    }
+    .field {
+      display: grid;
+      gap: .4rem;
+    }
+    .field label {
+      font-weight: 700;
+      color: var(--color-dark);
+      font-size: var(--text-sm);
+    }
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: .9rem 1rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--r-md);
+      background: var(--color-surface);
+      color: var(--color-text);
+      box-shadow: var(--shadow-sm);
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .form-textarea { min-height: 9rem; resize: vertical; }
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: rgba(13,92,99,.45);
+      box-shadow: 0 0 0 4px rgba(13,92,99,.08);
+    }
+    .form-error {
+      display: none;
+      color: #b42318;
+      font-size: var(--text-xs);
+      margin-top: -.1rem;
+    }
+    .form-success {
+      display: none;
+      margin-top: .5rem;
+      padding: .9rem 1rem;
+      border-radius: var(--r-md);
+      background: rgba(14, 124, 63, .10);
+      border: 1px solid rgba(14,124,63,.20);
+      color: #0e7c3f;
+      font-weight: 600;
+    }
+    .info-grid {
+      display: grid;
+      gap: .85rem;
+    }
+    .info-card {
+      padding: 1.05rem 1.1rem;
+      display: flex;
+      gap: .9rem;
+      align-items: start;
+    }
+    .info-card h3 {
+      margin: 0 0 .25rem;
+      font-family: var(--font-display);
+      color: var(--color-dark);
+      font-size: var(--text-lg);
+    }
+    .info-card p { margin: 0; color: var(--color-muted); }
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .65rem;
+      margin-top: .3rem;
+    }
+    .social-link {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-primary);
+      box-shadow: var(--shadow-sm);
+      transition: transform .2s ease, background .2s ease, color .2s ease;
+    }
+    .social-link:hover {
+      transform: translateY(-2px);
+      background: var(--color-primary);
+      color: var(--color-white);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--color-dark);
+      color: rgba(255,255,255,.88);
+      padding: 3.25rem 0 1.25rem;
+      margin-top: 0;
+    }
+    .footer-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+    .footer-col h3,
+    .footer-col h4 {
+      margin: 0 0 .85rem;
+      font-family: var(--font-display);
+      color: var(--color-white);
+    }
+    .footer-brandline {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      margin-bottom: .9rem;
+    }
+    .footer-brandline strong {
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: 1rem;
+    }
+    .footer-col a { color: rgba(255,255,255,.88); }
+    .footer-col a:hover { color: var(--color-gold); }
+    .footer-links {
+      display: grid;
+      gap: .5rem;
+    }
+    .footer-bottom {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,.10);
+      display: flex;
+      flex-direction: column;
+      gap: .35rem;
+      color: rgba(255,255,255,.72);
+      font-size: var(--text-sm);
+    }
+
+    /* Utilities */
+    .mt-06 { margin-top: .6rem; }
+    .mt-15 { margin-top: 1.5rem; }
+    .mt-16 { margin-top: 1.6rem; }
+    .mt-20 { margin-top: 2rem; }
+    .mt-25 { margin-top: 2.5rem; }
+    .text-center { text-align: center; }
+    .mx-auto { margin-inline: auto; }
+    .section-title--light { color: #fff; }
+    .section-title--narrow { max-width: 14ch; }
+    .section-intro--light { color: rgba(255,255,255,.82); }
+    .delay-1 { transition-delay: .08s; }
+    .delay-2 { transition-delay: .16s; }
+
+    /* Floating actions */
+    .wa-fab,
+    .chat-fab {
+      position: fixed;
+      right: 1rem;
+      z-index: 1200;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-lg);
+      border: 0;
+      cursor: pointer;
+    }
+    .wa-fab {
+      bottom: 1rem;
+      background: #25D366;
+      color: #fff;
+      display: none;
+      animation: pulse 2.1s infinite;
+    }
+    .chat-fab {
+      bottom: 1rem;
+      background: var(--color-primary);
+      color: var(--color-white);
+      transition: transform .2s ease, background .2s ease;
+    }
+    .chat-fab:hover { background: var(--color-primary-h); transform: translateY(-2px); }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(37,211,102,.35), var(--shadow-lg); }
+      70% { box-shadow: 0 0 0 16px rgba(37,211,102,0), var(--shadow-lg); }
+      100% { box-shadow: 0 0 0 0 rgba(37,211,102,0), var(--shadow-lg); }
+    }
+
+    /* Chatbot */
+    .chat-panel {
+      position: fixed;
+      right: 1rem;
+      bottom: 5.4rem;
+      width: min(22rem, calc(100vw - 2rem));
+      max-height: min(34rem, calc(100vh - 7rem));
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 24px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      z-index: 1250;
+    }
+
+    .footer-brandmark {
+      color: #fff;
+    }
+    .chat-panel.open { display: flex; }
+    .chat-header {
+      padding: 1rem 1rem;
+      background: linear-gradient(145deg, var(--color-primary), var(--color-dark));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .chat-title {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      font-weight: 700;
+    }
+    .chat-close {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .chat-body {
+      flex: 1;
+      overflow: auto;
+      padding: 1rem;
+      display: grid;
+      gap: .8rem;
+      background: linear-gradient(180deg, #fff, #fafafa);
+    }
+    .msg {
+      max-width: 88%;
+      padding: .85rem .95rem;
+      border-radius: 18px;
+      font-size: var(--text-sm);
+      line-height: 1.55;
+      box-shadow: var(--shadow-sm);
+    }
+    .msg.bot {
+      justify-self: start;
+      background: #f4f7f9;
+      border: 1px solid var(--color-border);
+      border-top-left-radius: 6px;
+    }
+    .msg.user {
+      justify-self: end;
+      background: var(--color-primary);
+      color: #fff;
+      border-top-right-radius: 6px;
+    }
+    .typing {
+      display: inline-flex;
+      gap: .35rem;
+      align-items: center;
+      padding: .85rem .95rem;
+      background: #f4f7f9;
+      border: 1px solid var(--color-border);
+      border-radius: 18px 18px 18px 6px;
+      width: fit-content;
+    }
+    .typing span {
+      width: .45rem;
+      height: .45rem;
+      border-radius: 50%;
+      background: var(--color-gold);
+      animation: dot 1s infinite ease-in-out;
+    }
+    .typing span:nth-child(2) { animation-delay: .15s; }
+    .typing span:nth-child(3) { animation-delay: .3s; }
+    @keyframes dot {
+      0%, 80%, 100% { transform: translateY(0); opacity: .55; }
+      40% { transform: translateY(-4px); opacity: 1; }
+    }
+    .chat-suggestions {
+      padding: .9rem 1rem 1rem;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      background: #fff;
+    }
+    .chip {
+      min-height: 48px;
+      padding: .75rem .95rem;
+      border-radius: var(--r-full);
+      border: 1px solid rgba(13,92,99,.18);
+      background: #fff;
+      color: var(--color-primary);
+      cursor: pointer;
+      font-weight: 600;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+    }
+    .chip:hover { background: var(--color-primary); color: #fff; transform: translateY(-1px); }
+
+    .chat-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,28,46,.42);
+      backdrop-filter: blur(2px);
+      z-index: 1240;
+      display: none;
+    }
+    .chat-overlay.open { display: block; }
+
+    /* Active section markers */
+    .active-section { outline: none; }
+
+    /* Responsive */
+    @media (min-width: 768px) {
+      .chip-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .footer-bottom { flex-direction: row; justify-content: space-between; align-items: center; }
+      .contact-grid { grid-template-columns: 1.12fr .88fr; }
+      .about-grid { grid-template-columns: .95fr 1.05fr; align-items: center; }
+      .enterprise-grid { grid-template-columns: 1.04fr .96fr; }
+      .services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .footer-grid { grid-template-columns: 1.2fr .9fr .9fr; }
+      .chat-panel { width: 24rem; }
+    }
+
+    @media (min-width: 1024px) {
+      .nav-toggle { display: none; }
+      .nav-panel { display: none !important; }
+      .nav-desktop {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+      }
+      .nav-desktop a {
+        position: relative;
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+        font-weight: 600;
+        color: var(--color-dark);
+      }
+      .header-cta { display: inline-flex; }
+      .hero-grid { grid-template-columns: 1.05fr .95fr; gap: 3rem; min-height: calc(100vh - var(--header-h)); }
+      .stats-band { clip-path: polygon(0 3vw, 100% 0, 100% 100%, 0 calc(100% - 3vw)); }
+      .hero-copy h1 { max-width: 10ch; }
+      .team-card { padding: 2rem 2.2rem; }
+      .method-wrap { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .method-wrap::before { display: block; }
+      .method-step { padding-left: 1.4rem; }
+      .wa-fab { display: none; }
+    }
+
+    @media (max-width: 1023.98px) {
+      .nav-desktop { display: none; }
+      .header-cta { display: none; }
+      .wa-fab { display: inline-flex; }
+      .hero-copy h1 { max-width: 13ch; }
+      .hero-visual { min-height: 18rem; }
+      .chat-panel {
+        width: calc(100vw - 1rem);
+        left: .5rem;
+        right: .5rem;
+        bottom: 6.1rem;
+        max-height: 78vh;
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      .section { padding: clamp(4rem, 10vw, 5.5rem) 0; }
+      .hero-copy h1 { font-size: clamp(2.8rem, 10vw, 4.7rem); }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { width: 100%; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .chip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sectors-strip { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-watermark { inset: auto -10% 6% auto; }
+    }
+
+    @media (max-width: 479.98px) {
+      .container { width: min(var(--max), calc(100% - 1.25rem)); }
+      .brand-text span { display: none; }
+      .chip-grid { grid-template-columns: 1fr; }
+      .hero-copy h1 { font-size: clamp(2.55rem, 11vw, 3.75rem); }
+      .chat-panel { bottom: 6.6rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Aller au contenu principal</a>
 
-<!-- HEADER -->
-<header id="header">
-  <div class="container">
-    <a href="#accueil" class="logo">
-      <span class="logo-main">Talentis Maroc</span>
-      <span class="logo-sub">Coach Yassine El Jazouli</span>
-    </a>
-    <nav>
-      <a href="#accueil">Accueil</a>
-      <a href="#apropos">À propos</a>
-      <a href="#accompagnements">Accompagnements</a>
-      <a href="#entreprises">Entreprises</a>
-      <a href="#temoignages">Témoignages</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a href="#contact" class="header-cta">Réserver un appel</a>
-    <button class="burger" id="burger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</header>
-
-<!-- MOBILE MENU -->
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#accueil">Accueil</a>
-  <a href="#apropos">À propos</a>
-  <a href="#accompagnements">Accompagnements</a>
-  <a href="#entreprises">Entreprises</a>
-  <a href="#temoignages">Témoignages</a>
-  <a href="#contact">Contact</a>
-  <a href="#contact" class="mobile-cta">Réserver un appel</a>
-</div>
-
-<!-- HERO -->
-<section id="accueil">
-  <div class="hero-bg-shape"></div>
-  <div class="hero-bg-shape-2"></div>
-  <div class="container">
-    <div class="hero-inner">
-      <div class="hero-content reveal">
-        <p class="hero-tag">Coaching · Résilience · Leadership</p>
-        <h1 class="hero-headline">
-          Développez votre<br><em>résilience,</em> votre<br>clarté et votre impact.
-        </h1>
-        <p class="hero-sub">
-          J'accompagne les particuliers, les leaders et les équipes à dépasser le stress, renforcer leur posture et avancer avec plus de confiance, d'alignement et d'efficacité.
-        </p>
-        <div class="hero-ctas">
-          <a href="#contact" class="btn-primary">
-            Réserver un appel découverte
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a href="#accompagnements" class="btn-secondary">
-            Découvrir mes accompagnements
-          </a>
+  <header id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#accueil" aria-label="Talentis Maroc, accueil">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="lionG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#c9a84c" />
+              <stop offset="100%" stop-color="#0d5c63" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#lionG)" d="M32 6c8.8 0 16 7.2 16 16 0 4.2-1.7 8.1-4.5 10.9 2.1 2.5 3.4 5.8 3.4 9.3 0 8-6.5 14.5-14.5 14.5S18 50.2 18 42.2c0-3.4 1.2-6.6 3.2-9.1C18.6 30.3 17 26.4 17 22c0-8.8 7.2-16 15-16Zm0 8.1c-4.1 0-7.4 3.3-7.4 7.4 0 4.1 3.3 7.4 7.4 7.4s7.4-3.3 7.4-7.4c0-4.1-3.3-7.4-7.4-7.4Zm0 27.3c-4.7 0-8.6 3.8-8.6 8.6 0 4.7 3.8 8.6 8.6 8.6s8.6-3.8 8.6-8.6c0-4.7-3.8-8.6-8.6-8.6Z"/>
+        </svg>
+        <div class="brand-text">
+          <strong>TALENTIS MAROC</strong>
+          <span>Cabinet de Coaching & Leadership</span>
         </div>
-        <p class="hero-trust">Accompagnement individuel · Team building · Ateliers en entreprise · Approche humaine et concrète</p>
-      </div>
-      <div class="hero-visual reveal" style="transition-delay:0.15s">
-        <div class="hero-portrait">
-          <div class="portrait-initial">
-            <span class="portrait-monogram">YEJ</span>
-            <span class="portrait-name">Yassine El Jazouli</span>
-          </div>
-        </div>
-        <div class="hero-badge">
-          <div class="badge-icon">
-            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 2l2.4 4.9 5.4.8-3.9 3.8.9 5.3L10 14.3l-4.8 2.5.9-5.3L2.2 7.7l5.4-.8L10 2z" stroke="#1e6b6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <div class="badge-text">Coach certifié<span>Talentis Maroc</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CREDIBILITY STRIP -->
-<div id="credibility">
-  <div class="container">
-    <div class="strip-inner">
-      <span class="strip-item">Coach professionnel</span>
-      <span class="strip-item">Accompagnement individuel</span>
-      <span class="strip-item">Interventions en entreprise</span>
-      <span class="strip-item">Team building</span>
-      <span class="strip-item">Développement personnel et professionnel</span>
-    </div>
-  </div>
-</div>
-
-<!-- ABOUT -->
-<section id="apropos">
-  <div class="container">
-    <div class="about-grid">
-      <div class="about-media reveal">
-        <div class="about-image">
-          <div class="about-image-inner">
-            <span class="about-monogram">Y</span>
-          </div>
-        </div>
-        <div class="about-accent-bar"></div>
-        <div class="about-stat-card">
-          <div class="stat-num">100%</div>
-          <div class="stat-label">Sur-mesure</div>
-        </div>
-      </div>
-      <div class="about-content reveal" style="transition-delay:0.15s">
-        <span class="section-label">À propos</span>
-        <h2 class="section-heading">Un accompagnement ancré dans l'humain, orienté vers le <em>passage à l'action.</em></h2>
-        <p class="about-text">
-          Je suis Yassine El Jazouli, coach et accompagnateur du changement.<br><br>
-          Ma mission est d'aider chaque personne et chaque équipe à mieux gérer les défis, à retrouver de la stabilité intérieure et à transformer les périodes de pression en opportunités de croissance.<br><br>
-          Mon approche allie écoute, structure, outils concrets et profondeur humaine.
-        </p>
-        <div class="about-highlights">
-          <div class="highlight-item"><span class="highlight-dot"></span>Approche personnalisée</div>
-          <div class="highlight-item"><span class="highlight-dot"></span>Outils pratiques et applicables</div>
-          <div class="highlight-item"><span class="highlight-dot"></span>Interventions pour particuliers et organisations</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section id="accompagnements">
-  <div class="container">
-    <div class="services-header reveal">
-      <span class="section-label">Services</span>
-      <h2 class="section-heading">Des accompagnements pensés pour des <em>besoins réels.</em></h2>
-      <p class="section-text">Chaque programme est conçu pour répondre à des situations concrètes et produire des résultats durables.</p>
-    </div>
-    <div class="cards-grid">
-      <div class="card reveal">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#1e6b6b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        </div>
-        <h3 class="card-title">Coaching individuel</h3>
-        <p class="card-text">Pour les personnes qui veulent mieux gérer le stress, développer leur confiance, clarifier leurs objectifs et avancer avec plus de sérénité.</p>
-      </div>
-      <div class="card reveal" style="transition-delay:0.1s">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#1e6b6b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        </div>
-        <h3 class="card-title">Coaching professionnel</h3>
-        <p class="card-text">Pour renforcer le leadership, la communication, la posture managériale et la capacité à faire face à la pression.</p>
-      </div>
-      <div class="card reveal" style="transition-delay:0.2s">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#1e6b6b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        </div>
-        <h3 class="card-title">Ateliers et team building</h3>
-        <p class="card-text">Des expériences conçues pour améliorer la cohésion, la communication et la dynamique collective au sein des équipes.</p>
-      </div>
-    </div>
-    <div class="services-cta reveal">
-      <a href="#contact" class="btn-primary">
-        Choisir l'accompagnement adapté
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
-    </div>
-  </div>
-</section>
 
-<!-- ENTERPRISES -->
-<section id="entreprises">
-  <div class="container">
-    <div class="enterprises-grid">
-      <div class="enterprises-content reveal">
-        <span class="section-label">Entreprises</span>
-        <h2 class="section-heading">Des interventions qui renforcent la <em>cohésion</em> et la performance collective.</h2>
-        <p class="section-text">J'accompagne les entreprises et les organisations à travers des ateliers, des sessions de team building et des programmes ciblés autour de la résilience, de la communication, de la gestion du stress et de l'intelligence relationnelle.</p>
-        <div class="enterprise-bullets">
-          <div class="bullet-item">
-            <span class="bullet-check">
-              <svg viewBox="0 0 12 12" fill="none" stroke="#1e6b6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg>
-            </span>
-            Ateliers sur mesure
-          </div>
-          <div class="bullet-item">
-            <span class="bullet-check">
-              <svg viewBox="0 0 12 12" fill="none" stroke="#1e6b6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg>
-            </span>
-            Activités de team building
-          </div>
-          <div class="bullet-item">
-            <span class="bullet-check">
-              <svg viewBox="0 0 12 12" fill="none" stroke="#1e6b6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg>
-            </span>
-            Accompagnement des managers
-          </div>
-          <div class="bullet-item">
-            <span class="bullet-check">
-              <svg viewBox="0 0 12 12" fill="none" stroke="#1e6b6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg>
-            </span>
-            Interventions orientées impact humain et résultat collectif
-          </div>
-        </div>
-        <a href="#contact" class="btn-primary">
-          Demander une proposition
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-      </div>
-      <div class="enterprises-visual reveal" style="transition-delay:0.15s">
-        <div class="enterprises-image">
-          <span class="enterprises-icon-bg">T</span>
-        </div>
-        <div class="ent-floating-card">
-          Ateliers sur mesure
-          <span>Programmes adaptés à vos enjeux</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TESTIMONIALS -->
-<section id="temoignages">
-  <div class="container">
-    <div class="testimonials-header reveal">
-      <span class="section-label">Résultats</span>
-      <h2 class="section-heading">Quand les personnes se reconnectent à leurs ressources, le changement devient <em>concret.</em></h2>
-      <p class="section-text">Chaque accompagnement vise des résultats visibles : plus de confiance, plus de clarté, de meilleures relations et une capacité renforcée à agir dans les moments exigeants.</p>
-    </div>
-    <div class="testimonials-grid">
-      <div class="testimonial-card reveal">
-        <div class="quote-mark">"</div>
-        <p class="testimonial-text">J'ai retrouvé une vraie stabilité intérieure et une meilleure manière de gérer mes défis professionnels.</p>
-        <div class="testimonial-author">
-          <div class="author-avatar">S</div>
-          <div class="author-info">
-            <div class="stars"><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span></div>
-            <div class="author-name">Sarah M.</div>
-            <div class="author-role">Cadre supérieure</div>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card reveal" style="transition-delay:0.1s">
-        <div class="quote-mark">"</div>
-        <p class="testimonial-text">L'atelier a renforcé la cohésion de notre équipe et ouvert une communication beaucoup plus saine.</p>
-        <div class="testimonial-author">
-          <div class="author-avatar">K</div>
-          <div class="author-info">
-            <div class="stars"><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span></div>
-            <div class="author-name">Karim B.</div>
-            <div class="author-role">Directeur RH</div>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card reveal" style="transition-delay:0.2s">
-        <div class="quote-mark">"</div>
-        <p class="testimonial-text">Un accompagnement humain, structuré et profondément transformateur.</p>
-        <div class="testimonial-author">
-          <div class="author-avatar">N</div>
-          <div class="author-info">
-            <div class="stars"><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span></div>
-            <div class="author-name">Nadia R.</div>
-            <div class="author-role">Entrepreneur</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- METHOD -->
-<section id="methode">
-  <div class="container">
-    <div class="method-inner">
-      <div class="method-header reveal">
-        <span class="section-label">Méthode</span>
-        <h2 class="section-heading">Une méthode simple, profonde et orientée <em style="color:rgba(255,255,255,0.75)">transformation.</em></h2>
-      </div>
-      <div class="steps-grid">
-        <div class="step reveal">
-          <div class="step-number">01</div>
-          <h3 class="step-title"><em>Écouter</em></h3>
-          <p class="step-text">Comprendre votre réalité, vos enjeux et vos blocages.</p>
-        </div>
-        <div class="step reveal" style="transition-delay:0.1s">
-          <div class="step-number">02</div>
-          <h3 class="step-title"><em>Clarifier</em></h3>
-          <p class="step-text">Identifier les priorités, les objectifs et les leviers d'évolution.</p>
-        </div>
-        <div class="step reveal" style="transition-delay:0.2s">
-          <div class="step-number">03</div>
-          <h3 class="step-title"><em>Agir</em></h3>
-          <p class="step-text">Mettre en place des outils concrets, adaptés à votre situation.</p>
-        </div>
-        <div class="step reveal" style="transition-delay:0.3s">
-          <div class="step-number">04</div>
-          <h3 class="step-title"><em>Ancrer</em></h3>
-          <p class="step-text">Consolider les changements pour créer une progression durable.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section id="faq">
-  <div class="container">
-    <div class="faq-inner">
-      <div class="faq-header reveal">
-        <span class="section-label">Questions fréquentes</span>
-        <h2 class="section-heading">Tout ce que vous devez savoir.</h2>
-      </div>
-      <div class="faq-list">
-        <div class="faq-item">
-          <button class="faq-question">
-            À qui s'adressent les accompagnements ?
-            <span class="faq-icon">
-              <svg viewBox="0 0 14 14" fill="none" stroke="#1e6b6b" stroke-width="2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg>
-            </span>
-          </button>
-          <div class="faq-answer">
-            <p class="faq-answer-inner">Aux particuliers, aux professionnels, aux managers et aux équipes qui souhaitent mieux gérer les défis, développer leur posture et avancer de manière plus alignée.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">
-            Les séances sont-elles personnalisées ?
-            <span class="faq-icon">
-              <svg viewBox="0 0 14 14" fill="none" stroke="#1e6b6b" stroke-width="2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg>
-            </span>
-          </button>
-          <div class="faq-answer">
-            <p class="faq-answer-inner">Oui. Chaque accompagnement est construit selon les besoins, le contexte et les objectifs de la personne ou de l'organisation.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">
-            Proposez-vous des interventions pour les entreprises ?
-            <span class="faq-icon">
-              <svg viewBox="0 0 14 14" fill="none" stroke="#1e6b6b" stroke-width="2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg>
-            </span>
-          </button>
-          <div class="faq-answer">
-            <p class="faq-answer-inner">Oui. Des ateliers, programmes et formats de team building peuvent être conçus sur mesure pour répondre aux enjeux de votre structure.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">
-            Comment prendre contact ?
-            <span class="faq-icon">
-              <svg viewBox="0 0 14 14" fill="none" stroke="#1e6b6b" stroke-width="2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg>
-            </span>
-          </button>
-          <div class="faq-answer">
-            <p class="faq-answer-inner">Vous pouvez réserver un premier échange pour présenter votre besoin et recevoir une proposition adaptée.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FINAL CTA + CONTACT -->
-<section id="contact">
-  <div class="container">
-    <div class="cta-box reveal">
-      <span class="section-label">Passons à l'action</span>
-      <h2 class="section-heading">Prêt à investir dans un accompagnement qui crée un <em>vrai changement ?</em></h2>
-      <p class="section-text">Que vous soyez un particulier en recherche d'équilibre ou une organisation qui souhaite renforcer ses équipes, nous pouvons construire ensemble un accompagnement utile, humain et durable.</p>
-      <div class="cta-buttons">
-        <a href="mailto:contact@talentismaroc.com" class="btn-primary">
-          Réserver un échange
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a href="mailto:contact@talentismaroc.com" class="btn-secondary">Me contacter</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="container">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <div class="logo">
-          <span class="logo-main">Talentis Maroc</span>
-          <span class="logo-sub">Coach Yassine El Jazouli</span>
-        </div>
-        <p class="footer-tagline">Coaching · Résilience · Leadership — Un accompagnement humain et concret.</p>
-      </div>
-      <nav class="footer-nav">
-        <span class="footer-nav-label">Navigation</span>
+      <nav class="nav-desktop" aria-label="Navigation principale">
         <a href="#accueil">Accueil</a>
         <a href="#apropos">À propos</a>
-        <a href="#accompagnements">Accompagnements</a>
+        <a href="#offres">Nos offres</a>
         <a href="#entreprises">Entreprises</a>
-        <a href="#temoignages">Témoignages</a>
+        <a href="#equipe">Équipe</a>
         <a href="#contact">Contact</a>
       </nav>
-      <div class="footer-contact">
-        <span class="footer-contact-label">Contact</span>
-        <a href="mailto:contact@talentismaroc.com">contact@talentismaroc.com</a>
-        <a href="tel:+212600000000">+212 6 00 00 00 00</a>
-        <span style="font-size:13px;color:rgba(255,255,255,0.35);margin-top:4px">Maroc</span>
-      </div>
+
+      <a class="header-cta btn" href="#contact">Contactez-nous</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navPanel">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
     </div>
-    <div class="footer-bottom">
-      <span class="footer-copy">&copy; 2025 Talentis Maroc. Tous droits réservés.</span>
-      <span class="footer-credit">Yassine El Jazouli — Coach professionnel</span>
+  </header>
+
+  <div class="nav-panel" id="navPanel" aria-hidden="true">
+    <div class="container">
+      <ul class="nav-list" id="navList">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#offres">Nos offres</a></li>
+        <li><a href="#entreprises">Entreprises</a></li>
+        <li><a href="#equipe">Équipe</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </div>
   </div>
-</footer>
 
-<script>
-  const header = document.getElementById('header');
-  const burger = document.getElementById('burger');
-  const mobileMenu = document.getElementById('mobileMenu');
+  <main id="main">
+    <!-- HERO -->
+    <section id="accueil" class="hero section angled-bottom">
+      <div class="hero-watermark" aria-hidden="true">TALENTIS</div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">CABINET DE COACHING PROFESSIONNEL</span>
+          <h1>L'excellence humaine au service de la performance.</h1>
+          <p>Talentis Maroc accompagne les individus, les dirigeants et les organisations à développer leur résilience, leur leadership et leur impact durable.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#offres">Découvrir nos offres</a>
+            <a class="btn btn-ghost" href="#contact">Prendre contact</a>
+          </div>
+          <div class="hero-trust" aria-label="Signes de confiance">
+            <span>Cabinet certifié</span>
+            <span>Interventions B2B</span>
+            <span>Coaching individuel</span>
+            <span>Team Building</span>
+          </div>
+        </div>
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="hero-shape"></div>
+          <div class="hero-shape-2"></div>
+        </div>
+      </div>
+    </section>
 
-  window.addEventListener('scroll', () => {
-    header.classList.toggle('scrolled', window.scrollY > 12);
-  }, { passive: true });
+    <!-- CHIFFRES CLÉS -->
+    <section id="chiffres" class="stats-band angled-bottom">
+      <div class="container reveal">
+        <span class="eyebrow">CHIFFRES CLÉS</span>
+        <h2 class="section-title section-title--light section-title--narrow">Talentis Maroc en quelques repères.</h2>
+        <div class="stats-grid" data-stats>
+          <article class="stat-card">
+            <span class="stat-number" data-count="10" data-suffix="+">0+</span>
+            <div class="stat-label">Années d'expertise</div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-number" data-count="200" data-suffix="+">0+</span>
+            <div class="stat-label">Clients accompagnés</div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-number" data-count="350" data-suffix="+">0+</span>
+            <div class="stat-label">Ateliers réalisés</div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-  burger.addEventListener('click', () => {
-    const open = burger.classList.toggle('open');
-    mobileMenu.classList.toggle('open', open);
-    document.body.style.overflow = open ? 'hidden' : '';
-  });
+    <!-- À PROPOS -->
+    <section id="apropos" class="section angled-top">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">À PROPOS</span>
+          <h2 class="section-title">Un cabinet ancré dans l'humain, orienté vers la performance.</h2>
+          <p class="section-intro">Talentis Maroc est un cabinet de coaching et de développement professionnel basé au Maroc. Notre mission est d'accompagner les individus et les organisations à révéler leur plein potentiel, à renforcer leur leadership et à transformer les défis en leviers de croissance. Notre approche allie rigueur méthodologique, profondeur humaine et impact mesurable.</p>
+        </div>
 
-  mobileMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      burger.classList.remove('open');
-      mobileMenu.classList.remove('open');
-      document.body.style.overflow = '';
+        <div class="about-grid mt-20">
+          <article class="quote-card reveal about-media">
+            <div class="quote-mark">“</div>
+            <h3>Talentis Maroc</h3>
+            <p>Cabinet de coaching professionnel au service de la performance durable, du leadership et de la transformation humaine.</p>
+          </article>
+
+          <div class="feature-grid">
+            <article class="feature-card reveal">
+              <span class="eyebrow">Approche certifiée</span>
+              <h3>Méthodes validées et rigoureuses</h3>
+              <p>Des pratiques structurées et adaptées aux réalités des organisations.</p>
+            </article>
+            <article class="feature-card reveal delay-1">
+              <span class="eyebrow">Impact mesurable</span>
+              <h3>Des résultats concrets et durables</h3>
+              <p>Des accompagnements pensés pour produire des avancées visibles.</p>
+            </article>
+            <article class="feature-card reveal delay-2">
+              <span class="eyebrow">Sur mesure</span>
+              <h3>Chaque programme est adapté au contexte client</h3>
+              <p>Nous ajustons les formats selon vos enjeux, votre secteur et vos objectifs.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOS OFFRES -->
+    <section id="offres" class="section angled-bottom">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">NOS OFFRES</span>
+          <h2 class="section-title">Des programmes conçus pour des besoins réels.</h2>
+          <p class="section-intro">Nos offres s'adressent aux professionnels, équipes et organisations qui recherchent un cadre structurant, humain et orienté résultats.</p>
+        </div>
+
+        <div class="services-grid mt-20">
+          <article class="service-card reveal">
+            <div class="icon-wrap"><i data-lucide="user-check"></i></div>
+            <h3>Coaching Individuel</h3>
+            <p>Accompagnement personnalisé pour gérer le stress, développer la confiance, clarifier les objectifs et avancer avec sérénité et alignement.</p>
+            <a href="#contact" class="card-link">En savoir plus <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+          </article>
+          <article class="service-card featured reveal delay-1">
+            <div class="icon-wrap"><i data-lucide="trending-up"></i></div>
+            <h3>Leadership & Management</h3>
+            <p>Renforcer la posture managériale, la communication, la prise de décision et la capacité à inspirer et mobiliser les équipes.</p>
+            <a href="#contact" class="card-link">En savoir plus <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+          </article>
+          <article class="service-card reveal delay-2">
+            <div class="icon-wrap"><i data-lucide="users"></i></div>
+            <h3>Team Building</h3>
+            <p>Programmes sur mesure pour améliorer la cohésion d'équipe, la communication collective et la performance organisationnelle.</p>
+            <a href="#contact" class="card-link">En savoir plus <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+          </article>
+        </div>
+
+        <div class="reveal mt-16">
+          <a href="#contact" class="btn btn-primary">Voir tous nos programmes</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENTREPRISES -->
+    <section id="entreprises" class="section section--dark angled-top angled-bottom">
+      <div class="container">
+        <div class="enterprise-grid">
+          <div class="reveal">
+            <span class="eyebrow">ENTREPRISES & ORGANISATIONS</span>
+            <h2 class="section-title">Des interventions qui transforment la performance collective.</h2>
+            <p class="section-intro section-intro--light">Talentis Maroc conçoit et déploie des programmes de développement sur mesure pour les entreprises, les institutions et les organisations. De la conduite du changement au renforcement du leadership, nos interventions sont pensées pour un impact humain et opérationnel durable.</p>
+            <div class="mt-15">
+              <a href="#contact" class="btn btn-gold">Demander une proposition</a>
+            </div>
+          </div>
+
+          <div class="reveal">
+            <ul class="enterprise-bullets">
+              <li><span class="check"><i data-lucide="check"></i></span><span>Ateliers et séminaires sur mesure</span></li>
+              <li><span class="check"><i data-lucide="check"></i></span><span>Programmes de leadership pour dirigeants et managers</span></li>
+              <li><span class="check"><i data-lucide="check"></i></span><span>Conduite du changement organisationnel</span></li>
+              <li><span class="check"><i data-lucide="check"></i></span><span>Team building et cohésion d'équipe</span></li>
+              <li><span class="check"><i data-lucide="check"></i></span><span>Gestion du stress et de la résilience en entreprise</span></li>
+              <li><span class="check"><i data-lucide="check"></i></span><span>Accompagnement des transformations culturelles</span></li>
+            </ul>
+            <div class="sectors-strip mt-15">
+              <div class="sector-chip">Industries</div>
+              <div class="sector-chip">Banque & Finance</div>
+              <div class="sector-chip">Santé</div>
+              <div class="sector-chip">Éducation</div>
+              <div class="sector-chip">PME</div>
+              <div class="sector-chip">Institutions publiques</div>
+              <div class="sector-chip">Télécoms</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST / SECTORS -->
+    <section id="confiance" class="section">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">ILS NOUS FONT CONFIANCE</span>
+          <h2 class="section-title">Talentis Maroc intervient dans tous les secteurs.</h2>
+          <p class="trust-note">Industries, Banque & Finance, Santé, Education, PME et Institutions publiques : nos interventions sont adaptées aux contextes les plus variés.</p>
+        </div>
+        <div class="chip-grid reveal" aria-label="Secteurs de confiance">
+          <div class="sector-chip">Industries</div>
+          <div class="sector-chip">Banque & Finance</div>
+          <div class="sector-chip">Santé</div>
+          <div class="sector-chip">Education</div>
+          <div class="sector-chip">PME</div>
+          <div class="sector-chip">Institutions publiques</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTRE APPROCHE -->
+    <section id="approche" class="section angled-bottom">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">NOTRE APPROCHE</span>
+          <h2 class="section-title">Une méthode simple, rigoureuse et orientée transformation.</h2>
+        </div>
+        <div class="method-wrap reveal mt-20">
+          <article class="method-step">
+            <div class="step-index">01 — Écouter</div>
+            <h3>Comprendre la réalité, les enjeux, les blocages et les ambitions du client ou de l'organisation.</h3>
+          </article>
+          <article class="method-step">
+            <div class="step-index">02 — Analyser</div>
+            <h3>Identifier les leviers d'évolution, les priorités et les indicateurs de réussite.</h3>
+          </article>
+          <article class="method-step">
+            <div class="step-index">03 — Agir</div>
+            <h3>Déployer des outils concrets, adaptés au contexte, avec un suivi rigoureux.</h3>
+          </article>
+          <article class="method-step">
+            <div class="step-index">04 — Ancrer</div>
+            <h3>Consolider les acquis pour garantir une transformation durable et mesurable.</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TÉMOIGNAGES -->
+    <section id="temoignages" class="section">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">TÉMOIGNAGES</span>
+          <h2 class="section-title">Ce que disent nos clients.</h2>
+        </div>
+        <div class="services-grid mt-20">
+          <article class="testimonial-card reveal">
+            <p>"Talentis Maroc nous a accompagnés dans une phase de transformation majeure. L'approche est rigoureuse, humaine et vraiment efficace."</p>
+            <div class="testimonial-meta"><strong>Directeur RH</strong><br>Groupe industriel, Casablanca</div>
+          </article>
+          <article class="testimonial-card reveal delay-1">
+            <p>"Le programme de team building a transformé la dynamique de notre équipe. Des résultats visibles dès les premières semaines."</p>
+            <div class="testimonial-meta"><strong>Manager d'équipe</strong><br>Secteur bancaire, Rabat</div>
+          </article>
+          <article class="testimonial-card reveal delay-2">
+            <p>"Un accompagnement individuel d'une grande qualité. J'ai retrouvé la clarté et la confiance dont j'avais besoin pour avancer."</p>
+            <div class="testimonial-meta"><strong>Cadre dirigeant</strong><br>PME, Marrakech</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTRE ÉQUIPE -->
+    <section id="equipe" class="section angled-top angled-bottom">
+      <div class="container">
+        <div class="reveal text-center">
+          <span class="eyebrow">NOTRE ÉQUIPE</span>
+          <h2 class="section-title mx-auto">Des experts au service de votre développement.</h2>
+        </div>
+        <article class="team-card reveal mt-20">
+          <div class="team-avatar" aria-hidden="true">YEJ</div>
+          <h3>Yassine El Jazouli</h3>
+          <div class="team-role">Fondateur & Coach Principal</div>
+          <p>Coach professionnel certifié, spécialiste du leadership, de la résilience et de la conduite du changement. Yassine accompagne depuis plus de 10 ans des individus et des organisations vers l'excellence.</p>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="btn btn-ghost mt-06">
+            <i data-lucide="linkedin" aria-hidden="true"></i>
+            LinkedIn
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- BLOG / ACTUALITÉS -->
+    <section id="blog" class="section">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">ACTUALITÉS / BLOG</span>
+          <h2 class="section-title">Ressources et contenus pour aller plus loin.</h2>
+          <p class="section-intro">Nos contenus vidéo et nos pages institutionnelles vous permettent d'approfondir notre vision du leadership, du changement et du coaching professionnel.</p>
+        </div>
+        <div class="services-grid mt-20">
+          <article class="blog-card reveal">
+            <span class="eyebrow">YouTube</span>
+            <h3>Chaîne Talentis Maroc</h3>
+            <p>Retrouvez nos contenus vidéo publiés pour enrichir votre réflexion sur le leadership et la résilience.</p>
+            <a class="card-link" href="https://www.youtube.com/@talentismaroc" target="_blank" rel="noopener">Voir la chaîne <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+          </article>
+          <article class="blog-card reveal delay-1">
+            <span class="eyebrow">Services</span>
+            <h3>Nos programmes</h3>
+            <p>Découvrez les formats de coaching, de management et de team building proposés par le cabinet.</p>
+            <a class="card-link" href="https://talentis.ma/services/" target="_blank" rel="noopener">Voir les services <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+          </article>
+          <article class="blog-card reveal delay-2">
+            <span class="eyebrow">À propos</span>
+            <h3>Notre cabinet</h3>
+            <p>Approche, positionnement et vision de Talentis Maroc dans un cadre professionnel et institutionnel.</p>
+            <a class="card-link" href="https://talentis.ma/about/" target="_blank" rel="noopener">En savoir plus <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2 class="section-title">Questions fréquentes.</h2>
+        </div>
+        <div class="faq-wrap reveal mt-15">
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">À qui s'adressent les accompagnements ? <i data-lucide="plus"></i></button>
+            <div class="faq-answer"><div>Aux particuliers, aux professionnels, aux managers et aux équipes qui souhaitent mieux gérer les défis, développer leur posture et avancer de manière plus alignée.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">Les séances sont-elles personnalisées ? <i data-lucide="plus"></i></button>
+            <div class="faq-answer"><div>Oui. Chaque accompagnement est construit selon les besoins, le contexte et les objectifs de la personne ou de l'organisation.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">Proposez-vous des interventions pour les entreprises ? <i data-lucide="plus"></i></button>
+            <div class="faq-answer"><div>Oui. Des ateliers, programmes et formats de team building peuvent être conçus sur mesure pour répondre aux enjeux de votre structure.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">Comment prendre contact ? <i data-lucide="plus"></i></button>
+            <div class="faq-answer"><div>Vous pouvez réserver un premier échange pour présenter votre besoin et recevoir une proposition adaptée.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section angled-top">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">CONTACT</span>
+          <h2 class="section-title">Parlons de votre projet.</h2>
+          <p class="section-intro">Que vous soyez un particulier, un manager ou une organisation, notre équipe est disponible pour étudier votre besoin et proposer un accompagnement adapté.</p>
+        </div>
+
+        <div class="contact-grid mt-20">
+          <form class="contact-form form-card reveal" id="contactForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Nom complet</label>
+                <input class="form-input" id="name" name="name" type="text" required>
+                <div class="form-error" data-error-for="name">Veuillez renseigner votre nom complet.</div>
+              </div>
+              <div class="field">
+                <label for="email">Email professionnel</label>
+                <input class="form-input" id="email" name="email" type="email" required>
+                <div class="form-error" data-error-for="email">Veuillez renseigner un email valide.</div>
+              </div>
+              <div class="field">
+                <label for="phone">Téléphone (optional)</label>
+                <input class="form-input" id="phone" name="phone" type="tel">
+              </div>
+              <div class="field">
+                <label for="subject">Objet</label>
+                <select class="form-select" id="subject" name="subject" required>
+                  <option value="">Choisir un objet</option>
+                  <option>Coaching individuel</option>
+                  <option>Leadership</option>
+                  <option>Team Building</option>
+                  <option>Autre</option>
+                </select>
+                <div class="form-error" data-error-for="subject">Veuillez choisir un objet.</div>
+              </div>
+              <div class="field">
+                <label for="message">Message</label>
+                <textarea class="form-textarea" id="message" name="message" required></textarea>
+                <div class="form-error" data-error-for="message">Veuillez écrire votre message.</div>
+              </div>
+              <button class="btn btn-primary" type="submit">Envoyer la demande</button>
+              <div class="form-success" id="formSuccess">Votre message a bien été envoyé. Nous vous répondrons sous 24h.</div>
+            </div>
+          </form>
+
+          <aside class="contact-info reveal">
+            <div class="info-card">
+              <div class="icon-wrap"><i data-lucide="mail"></i></div>
+              <div>
+                <h3>Email</h3>
+                <p><a href="mailto:contact@talentis.ma">contact@talentis.ma</a></p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="icon-wrap"><i data-lucide="phone"></i></div>
+              <div>
+                <h3>Téléphone</h3>
+                <p><a href="tel:+212663210119">(+212) 06 63 21 01 19</a></p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="icon-wrap"><i data-lucide="map-pin"></i></div>
+              <div>
+                <h3>Localisation</h3>
+                <p>Casablanca & Rabat, Maroc</p>
+                <p class="mt-06">D8 rue assofairaa sec 21 hay riad Rabat</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div>
+                <h3>Réseaux sociaux</h3>
+                <div class="social-row">
+                  <a class="social-link" href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+                  <a class="social-link" href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                  <a class="social-link" href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                  <a class="social-link" href="https://www.youtube.com/@talentismaroc" target="_blank" rel="noopener" aria-label="YouTube"><i data-lucide="youtube"></i></a>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col reveal">
+        <div class="footer-brandline">
+          <svg class="brand-mark footer-brandmark" viewBox="0 0 64 64" aria-hidden="true">
+            <path fill="#c9a84c" d="M32 6c8.8 0 16 7.2 16 16 0 4.2-1.7 8.1-4.5 10.9 2.1 2.5 3.4 5.8 3.4 9.3 0 8-6.5 14.5-14.5 14.5S18 50.2 18 42.2c0-3.4 1.2-6.6 3.2-9.1C18.6 30.3 17 26.4 17 22c0-8.8 7.2-16 15-16Zm0 8.1c-4.1 0-7.4 3.3-7.4 7.4 0 4.1 3.3 7.4 7.4 7.4s7.4-3.3 7.4-7.4c0-4.1-3.3-7.4-7.4-7.4Zm0 27.3c-4.7 0-8.6 3.8-8.6 8.6 0 4.7 3.8 8.6 8.6 8.6s8.6-3.8 8.6-8.6c0-4.7-3.8-8.6-8.6-8.6Z"/>
+          </svg>
+          <strong>TALENTIS MAROC</strong>
+        </div>
+        <p>L'excellence humaine au service de la performance.</p>
+        <div class="social-row mt-20">
+          <a class="social-link" href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+          <a class="social-link" href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+          <a class="social-link" href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+          <a class="social-link" href="https://www.youtube.com/@talentismaroc" target="_blank" rel="noopener" aria-label="YouTube"><i data-lucide="youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col reveal">
+        <h4>Navigation</h4>
+        <div class="footer-links">
+          <a href="#accueil">Accueil</a>
+          <a href="#apropos">À propos</a>
+          <a href="#offres">Nos offres</a>
+          <a href="#entreprises">Entreprises</a>
+          <a href="#equipe">Équipe</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="footer-col reveal">
+        <h4>Contact</h4>
+        <div class="footer-links">
+          <a href="mailto:contact@talentis.ma">contact@talentis.ma</a>
+          <a href="tel:+212663210119">(+212) 06 63 21 01 19</a>
+          <span>Casablanca & Rabat, Maroc</span>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Talentis Maroc. Tous droits réservés.</span>
+      <span>Cabinet de coaching professionnel au Maroc</span>
+    </div>
+  </footer>
+
+  <button class="wa-fab" id="waFab" aria-label="Contacter par WhatsApp">
+    <i data-lucide="message-circle"></i>
+  </button>
+
+  <button class="chat-fab" id="chatFab" aria-label="Ouvrir l'assistant Talentis" aria-expanded="false" aria-controls="chatPanel">
+    <i data-lucide="bot"></i>
+  </button>
+
+  <div class="chat-overlay" id="chatOverlay" aria-hidden="true"></div>
+  <section class="chat-panel" id="chatPanel" role="dialog" aria-modal="true" aria-label="Assistant Talentis" aria-hidden="true">
+    <div class="chat-header">
+      <div class="chat-title"><i data-lucide="sparkles"></i> Assistant Talentis</div>
+      <button class="chat-close" id="chatClose" aria-label="Fermer l'assistant"><i data-lucide="x"></i></button>
+    </div>
+    <div class="chat-body" id="chatBody" aria-live="polite" aria-atomic="false"></div>
+    <div class="chat-suggestions" id="chatSuggestions"></div>
+  </section>
+
+  <script>
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const header = document.getElementById('siteHeader');
+    const navToggle = document.getElementById('navToggle');
+    const navPanel = document.getElementById('navPanel');
+    const navList = document.getElementById('navList');
+    const navLinks = [...document.querySelectorAll('.nav-desktop a, .nav-list a')];
+    const revealEls = [...document.querySelectorAll('.reveal')];
+
+    function setHeaderState() {
+      header.classList.toggle('scrolled', window.scrollY > 60);
+    }
+    setHeaderState();
+    window.addEventListener('scroll', setHeaderState, { passive: true });
+
+    function openNav() {
+      document.body.classList.add('nav-open');
+      navToggle.setAttribute('aria-expanded', 'true');
+      navPanel.classList.add('open');
+      navPanel.setAttribute('aria-hidden', 'false');
+    }
+    function closeNav() {
+      document.body.classList.remove('nav-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navPanel.classList.remove('open');
+      navPanel.setAttribute('aria-hidden', 'true');
+    }
+    navToggle.addEventListener('click', () => {
+      const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+      isOpen ? closeNav() : openNav();
     });
-  });
-
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        revealObserver.unobserve(entry.target);
+    navList.addEventListener('click', (e) => {
+      if (e.target.matches('a')) closeNav();
+    });
+    document.addEventListener('click', (e) => {
+      if (!navPanel.contains(e.target) && !navToggle.contains(e.target) && window.innerWidth < 1024) closeNav();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeNav();
+        closeChat();
       }
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-  document.querySelectorAll('.faq-question').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const item = btn.closest('.faq-item');
-      const answer = item.querySelector('.faq-answer');
-      const isOpen = item.classList.contains('open');
-
-      document.querySelectorAll('.faq-item.open').forEach(open => {
-        open.classList.remove('open');
-        open.querySelector('.faq-answer').style.maxHeight = '0';
+    // Smooth scroll with offset
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', (e) => {
+        const href = anchor.getAttribute('href');
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          closeNav();
+          window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - header.offsetHeight, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        }
       });
+    });
 
-      if (!isOpen) {
-        item.classList.add('open');
-        answer.style.maxHeight = answer.scrollHeight + 'px';
+    // Reveal animations
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -30px 0px' });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // Active nav indicator
+    const sectionIds = ['accueil', 'apropos', 'offres', 'entreprises', 'confiance', 'approche', 'temoignages', 'equipe', 'blog', 'faq', 'contact'];
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+      });
+    }, { threshold: 0.45, rootMargin: '-15% 0px -45% 0px' });
+    sectionIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) sectionObserver.observe(el);
+    });
+
+    // Counters
+    const counterSection = document.getElementById('chiffres');
+    const counters = [...document.querySelectorAll('.stat-number')];
+    const animateCount = (el) => {
+      const target = parseInt(el.dataset.count, 10);
+      const suffix = el.dataset.suffix || '';
+      const duration = 2000;
+      const start = performance.now();
+      const step = (now) => {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.floor(target * eased) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const counterObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          counters.forEach(animateCount);
+          obs.disconnect();
+        }
+      });
+    }, { threshold: 0.4 });
+    if (counterSection) counterObserver.observe(counterSection);
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-item').forEach(item => {
+      const btn = item.querySelector('.faq-question');
+      const answer = item.querySelector('.faq-answer');
+      btn.addEventListener('click', () => {
+        const open = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(other => {
+          if (other !== item) {
+            other.classList.remove('open');
+            other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+            other.querySelector('.faq-answer').style.maxHeight = '0px';
+          }
+        });
+        if (open) {
+          item.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+          answer.style.maxHeight = '0px';
+        } else {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+      });
+    });
+
+    // Contact form validation
+    const form = document.getElementById('contactForm');
+    const success = document.getElementById('formSuccess');
+    const fieldErrors = [...document.querySelectorAll('[data-error-for]')];
+    const showError = (name, show) => {
+      const el = fieldErrors.find(x => x.dataset.errorFor === name);
+      if (el) el.style.display = show ? 'block' : 'none';
+    };
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const values = {
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        subject: form.subject.value.trim(),
+        message: form.message.value.trim(),
+      };
+      const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email);
+      const ok = values.name && validEmail && values.subject && values.message;
+      showError('name', !values.name);
+      showError('email', !validEmail);
+      showError('subject', !values.subject);
+      showError('message', !values.message);
+      success.style.display = ok ? 'block' : 'none';
+      if (ok) form.reset();
+    });
+
+    // Chatbot
+    const chatFab = document.getElementById('chatFab');
+    const chatClose = document.getElementById('chatClose');
+    const chatPanel = document.getElementById('chatPanel');
+    const chatOverlay = document.getElementById('chatOverlay');
+    const chatBody = document.getElementById('chatBody');
+    const chatSuggestions = document.getElementById('chatSuggestions');
+    const previousFocus = { el: null };
+
+    const BOT_QUESTIONS = [
+      { key: 'coaching', label: 'Qu\'est-ce que le coaching ?' },
+      { key: 'who', label: 'À qui s\'adressent les accompagnements ?' },
+      { key: 'session', label: 'Comment se déroule une séance ?' },
+      { key: 'enterprise', label: 'Intervenez-vous en entreprise ?' },
+      { key: 'tarif', label: 'Quels sont les tarifs ?' },
+      { key: 'contact', label: 'Comment vous contacter ?' },
+    ];
+    const followUp = [
+      { key: 'main', label: 'Autre question' },
+      { key: 'contact', label: 'Prendre contact' },
+      { key: 'offres', label: 'Voir les offres' },
+    ];
+    const answers = {
+      coaching: "Le coaching est un accompagnement structuré qui permet de clarifier vos objectifs, dépasser les blocages et agir avec plus de confiance. Talentis Maroc mobilise des outils concrets adaptés à votre réalité.",
+      who: "Aux particuliers souhaitant développer leur confiance et gérer le stress, aux managers et leaders qui veulent renforcer leur posture, et aux équipes qui souhaitent améliorer leur cohésion et leur communication.",
+      session: "Chaque séance commence par un point sur la situation, puis nous explorons ensemble les enjeux. Des outils pratiques sont partagés et des actions concrètes sont définies, dans une logique d'écoute, de bienveillance et de progression.",
+      enterprise: "Oui. Des ateliers sur mesure, des sessions de team building et des programmes de coaching collectif peuvent être conçus selon les besoins de votre organisation. Chaque intervention est adaptée à vos enjeux.",
+      tarif: "Les tarifs sont établis sur devis, selon le type et la durée de l'accompagnement. Chaque proposition est personnalisée. Nous vous invitons à réserver un premier échange pour en discuter.",
+      contact: "Vous pouvez nous écrire à contact@talentis.ma ou appeler le (+212) 06 63 21 01 19. Vous pouvez aussi réserver un échange directement depuis le site.",
+    };
+
+    function addMessage(text, type='bot') {
+      const msg = document.createElement('div');
+      msg.className = 'msg ' + type;
+      msg.textContent = text;
+      chatBody.appendChild(msg);
+      chatBody.scrollTop = chatBody.scrollHeight;
+      return msg;
+    }
+
+    function addTyping() {
+      const typing = document.createElement('div');
+      typing.className = 'typing';
+      typing.innerHTML = '<span></span><span></span><span></span>';
+      chatBody.appendChild(typing);
+      chatBody.scrollTop = chatBody.scrollHeight;
+      return typing;
+    }
+
+    function renderSuggestions(items) {
+      chatSuggestions.innerHTML = '';
+      items.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip';
+        btn.textContent = item.label;
+        btn.addEventListener('click', () => handleChat(item.key));
+        chatSuggestions.appendChild(btn);
+      });
+    }
+
+    function handleChat(key) {
+      if (key === 'main') {
+        renderSuggestions(BOT_QUESTIONS);
+        return;
+      }
+      if (key === 'contact') {
+        closeChat();
+        document.querySelector('#contact').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+        return;
+      }
+      if (key === 'offres') {
+        closeChat();
+        document.querySelector('#offres').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+        return;
+      }
+      addMessage(BOT_QUESTIONS.find(q => q.key === key)?.label || '', 'user');
+      chatSuggestions.innerHTML = '';
+      const typing = addTyping();
+      setTimeout(() => {
+        typing.remove();
+        addMessage(answers[key], 'bot');
+        renderSuggestions(followUp);
+      }, 800);
+    }
+
+    function openChat() {
+      previousFocus.el = document.activeElement;
+      chatFab.setAttribute('aria-expanded', 'true');
+      chatPanel.setAttribute('aria-hidden', 'false');
+      chatOverlay.classList.add('open');
+      chatPanel.classList.add('open');
+      if (!chatBody.dataset.initialized) {
+        addMessage('Bonjour ! 👋 Je suis l\'assistant de Talentis Maroc. Comment puis-je vous aider ?', 'bot');
+        renderSuggestions(BOT_QUESTIONS);
+        chatBody.dataset.initialized = 'true';
+      }
+      chatClose.focus();
+    }
+
+    function closeChat() {
+      chatFab.setAttribute('aria-expanded', 'false');
+      chatPanel.setAttribute('aria-hidden', 'true');
+      chatOverlay.classList.remove('open');
+      chatPanel.classList.remove('open');
+      if (previousFocus.el && previousFocus.el.focus) previousFocus.el.focus();
+    }
+
+    chatFab.addEventListener('click', () => {
+      const open = chatPanel.classList.contains('open');
+      open ? closeChat() : openChat();
+    });
+    chatClose.addEventListener('click', closeChat);
+    chatOverlay.addEventListener('click', closeChat);
+    chatPanel.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const focusables = [...chatPanel.querySelectorAll('button, a, input, select, textarea')].filter(el => !el.disabled);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus();
       }
     });
-  });
 
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', e => {
-      const target = document.querySelector(anchor.getAttribute('href'));
-      if (target) {
-        e.preventDefault();
-        const offset = header.offsetHeight;
-        const top = target.getBoundingClientRect().top + window.scrollY - offset;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
+    // WhatsApp mobile button
+    const waFab = document.getElementById('waFab');
+    waFab.addEventListener('click', () => {
+      window.open('https://wa.me/212663210119', '_blank', 'noopener');
     });
-  });
 
-  const contactSection = document.getElementById('contact');
-  if (contactSection) {
-    const sectionId = contactSection.id;
-    const allContactLinks = document.querySelectorAll(`a[href="#${sectionId}"]`);
-    allContactLinks.forEach(link => {
-      const href = link.getAttribute('href');
-      if (href === '#contact' && !link.classList.contains('header-cta') && link.closest('footer') === null) {
+    // initialize lucide icons
+    function initIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      } else {
+        setTimeout(initIcons, 50);
       }
-    });
-  }
-</script>
+    }
+    initIcons();
+  </script>
 </body>
 </html>
